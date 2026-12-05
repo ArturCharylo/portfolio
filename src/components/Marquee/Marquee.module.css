@@ -2,33 +2,35 @@
   width: 100%;
   overflow: hidden;
   padding: 3rem 0;
-  perspective: 800px;
+  perspective: 1200px;
   perspective-origin: center center;
   display: flex;
   align-items: center;
 }
 
 .track {
-  display: flex;
-  width: max-content;
   position: relative;
-  gap: 1px;
-  will-change: transform;
+  width: 100%;
+  height: 250px;
   transform-style: preserve-3d;
 }
 
-/* Promote each card to its own compositor layer */
+/* Center each card on the viewport axis so JS drives wrapped offset directly */
 .track > * {
-  will-change: transform;
+  position: absolute;
+  left: 50%;
+  top: 0;
+  margin-left: -200px;
   backface-visibility: hidden;
 }
 
 @media (max-width: 768px) {
   .marqueeContainer {
-    padding: 30px 0;
+    padding: 1.875rem 0;
   }
-  
+
   .track > * {
     width: 250px; /* Adjust card width for smaller screens */
+    margin-left: -125px;
   }
 }
