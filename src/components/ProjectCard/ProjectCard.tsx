@@ -8,7 +8,6 @@ export const ProjectCard = ({ title, description, videoSrc, posterSrc, url }: Pr
         className={styles.videoBg}
         src={videoSrc}
         poster={posterSrc}
-        autoPlay
         loop
         muted
         playsInline
