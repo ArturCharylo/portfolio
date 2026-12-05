@@ -13,6 +13,13 @@
   z-index: 1;
 }
 
+.linkOverlay {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+
 .cardContainer::before,
 .cardContainer::after {
   content: "";
@@ -53,11 +60,14 @@
 }
 
 .cardContainer:hover::before,
-.cardContainer:hover::after {
+.cardContainer:hover::after,
+.cardContainer:focus-within::before,
+.cardContainer:focus-within::after {
   animation: spinLight 6s linear infinite;
 }
 
-.cardContainer:hover::after {
+.cardContainer:hover::after,
+.cardContainer:focus-within::after {
   opacity: 1;
 }
 
@@ -81,7 +91,8 @@
   z-index: 2;
 }
 
-.cardContainer:hover .cardInner {
+.cardContainer:hover .cardInner,
+.cardContainer:focus-within .cardInner {
   transform: translateZ(80px);
   box-shadow: 0 30px 60px rgba(var(--color-black-rgb), 0.8);
 }
@@ -93,7 +104,6 @@
   vertical-align: middle;
   pointer-events: none;
   opacity: 0.8;
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .overlay {
@@ -121,7 +131,8 @@
   flex: 1;
 }
 
-.cardContainer:hover .overlay {
+.cardContainer:hover .overlay,
+.cardContainer:focus-within .overlay {
   opacity: 1;
 }
 
@@ -142,11 +153,13 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-.cardContainer:hover .title {
+.cardContainer:hover .title,
+.cardContainer:focus-within .title {
   transform: translateY(0);
 }
 
-.cardContainer:hover .description {
+.cardContainer:hover .description,
+.cardContainer:focus-within .description {
   opacity: 1;
   transform: translateY(0);
 }
@@ -170,6 +183,24 @@
   flex-shrink: 0;
 }
 
-.cardContainer:hover .exploreBadge {
+.cardContainer:hover .exploreBadge,
+.cardContainer:focus-within .exploreBadge {
   transform: scale(1);
+}
+
+/* Keep card details visible on touch devices without hover */
+@media (hover: none), (pointer: coarse) {
+  .overlay,
+  .description {
+    opacity: 1;
+  }
+
+  .title,
+  .description {
+    transform: translateY(0);
+  }
+
+  .exploreBadge {
+    transform: scale(1);
+  }
 }

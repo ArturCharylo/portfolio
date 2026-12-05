@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import styles from "./Footer.module.css";
 
 const NAV_LINKS = [
-  ["Work", "/#"],
+  ["Work", "/"],
   ["Expertise", "/projects"],
   ["About", "/#about"],
   ["Contact", "/#contact"]
@@ -29,15 +30,21 @@ export function Footer() {
     const parallax = parallaxRef.current;
     if (!footer || !spacer || !parallax) return;
 
-    // Dynamic height calculation required for the spacer
-    const syncSpacer = () => {
-      spacer.style.height = `${footer.offsetHeight}px`;
+    let footerH = 0;
+    let docScrollH = 0;
+    let winH = 0;
+    let scrollRafId = 0;
+
+    // Dynamic height calculation required for the spacer and cached scroll metrics
+    const syncMetrics = () => {
+      footerH = footer.offsetHeight;
+      spacer.style.height = `${footerH}px`;
+      docScrollH = document.documentElement.scrollHeight;
+      winH = window.innerHeight;
     };
 
-    const onScroll = () => {
-      const footerH = footer.offsetHeight;
-      const docScrollH = document.documentElement.scrollHeight;
-      const winH = window.innerHeight;
+    const updateParallax = () => {
+      scrollRafId = 0;
       const scrolled = window.scrollY;
 
       const maxScroll = docScrollH - winH;
@@ -61,24 +68,42 @@ export function Footer() {
       }
     };
 
+    const onScroll = () => {
+      if (!scrollRafId) {
+        scrollRafId = requestAnimationFrame(updateParallax);
+      }
+    };
+
+    const onResize = () => {
+      syncMetrics();
+      updateParallax();
+    };
+
     // Initialize calculations before showing the component
-    syncSpacer();
-    onScroll();
+    syncMetrics();
+    updateParallax();
     
     // Defer the state update to the next animation frame to avoid synchronous cascading renders
-    requestAnimationFrame(() => {
+    const readyRafId = requestAnimationFrame(() => {
       setIsReady(true);
     });
 
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", () => {
-      syncSpacer();
-      onScroll();
+    const resizeObserver = new ResizeObserver(() => {
+      syncMetrics();
+      updateParallax();
     });
+    resizeObserver.observe(footer);
+    resizeObserver.observe(document.documentElement);
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onResize);
 
     return () => {
+      if (scrollRafId) cancelAnimationFrame(scrollRafId);
+      cancelAnimationFrame(readyRafId);
+      resizeObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", syncSpacer); 
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
@@ -93,10 +118,6 @@ export function Footer() {
       >
         {/* Parallax wrapper acts as the moving layer inside the static footer mask */}
         <div ref={parallaxRef} className={styles.parallaxWrapper}>
-          
-          {/* Background glows */}
-          <div className={styles.glowTop} aria-hidden="true" />
-          <div className={styles.glowBottom} aria-hidden="true" />
 
           <div className={styles.inner}>
 
@@ -146,9 +167,9 @@ export function Footer() {
                 <ul className={styles.linkList}>
                   {NAV_LINKS.map((l) => (
                     <li key={l[1]}>
-                      <a href={l[1]} className={styles.link}>
+                      <Link href={l[1]} className={styles.link}>
                         {l[0]}
-                      </a>
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -188,7 +209,7 @@ export function Footer() {
                 &copy; {new Date().getFullYear()} Artur Charyło. All rights reserved.
               </p>
               <div className={styles.legal}>
-                <a href="/privacy" className={styles.legalLink}>Privacy Policy</a>
+                <Link href="/privacy" className={styles.legalLink}>Privacy Policy</Link>
               </div>
             </div>
 

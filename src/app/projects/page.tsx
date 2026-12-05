@@ -1,8 +1,14 @@
+import type { Metadata } from 'next';
 import styles from './projects.module.css';
 import { ProjectTimeline } from '@/components/ProjectTimeline/ProjectTimeline';
 import type { TimelineProject } from '@/app/types/index';
 import { GenerateStars } from '@/components/Stars/Stars';
 import { Footer } from '@/components/Footer/Footer';
+
+export const metadata: Metadata = {
+  title: 'Experience & Timeline',
+  description: 'Engineering timeline covering cloud infrastructure, DevSecOps internships, Rust/WASM projects, and student leadership.',
+};
 
 const PROJECTS: TimelineProject[] = [
   {
@@ -65,7 +71,7 @@ const PROJECTS: TimelineProject[] = [
 
 export default function Projects() {
   return (
-    <div className={styles.container}>
+    <main className={`${styles.container} mesh-gradient-bg`}>
       <GenerateStars />
       <div className={styles.header}>
         <h1>My Experience & Timeline</h1>
@@ -75,6 +81,6 @@ export default function Projects() {
       <ProjectTimeline projects={PROJECTS} />
       <p className={styles.bottomText}>The timeline is never finished...</p>
       <Footer />
-    </div>
+    </main>
   );
 }

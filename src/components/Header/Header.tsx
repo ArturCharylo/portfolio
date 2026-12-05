@@ -6,7 +6,7 @@ export function Header() {
         <header className={styles.header}>
             <Image
                 src="/do_cv.webp" 
-                alt="Profile picture" 
+                alt="Artur Charyło portrait" 
                 width={150} 
                 height={150} 
                 className={styles.profileImage} 

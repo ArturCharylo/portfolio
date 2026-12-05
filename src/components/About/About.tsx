@@ -56,9 +56,7 @@ export const About = () => {
                 I&apos;m a Cloud & DevOps Engineer specializing in scalable infrastructure, automated CI/CD pipelines, and enterprise DevSecOps. From designing Kubernetes environments and hardened release gates to provisioning cloud architectures with Terraform, I focus on turning complex deployment workflows into reliable, observable systems. Passionate about systems performance and security, I continuously explore high-efficiency backends and cloud-native tech.
             </p>
 
-            <div className={styles.skills}>
-                <SkillCard />
-            </div>
+            <SkillCard />
         </div>
     );
 };

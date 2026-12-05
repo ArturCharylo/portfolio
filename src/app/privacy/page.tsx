@@ -1,44 +1,50 @@
+import type { Metadata } from 'next';
 import styles from './privacy.module.css';
+
+export const metadata: Metadata = {
+  title: 'Privacy Policy',
+  description: 'Privacy policy and server log handling for Artur Charyło’s portfolio website.',
+};
 
 export default function PrivacyPolicy() {
   return (
     <main className={styles.container}>
       <section className={styles.content}>
-        <h1 className={styles.title}>Polityka Prywatności</h1>
-        <p className={styles.lastUpdated}>Ostatnia aktualizacja: 14 kwietnia 2026 r.</p>
-        
+        <h1 className={styles.title}>Privacy Policy</h1>
+        <p className={styles.lastUpdated}>Last updated: April 14, 2026</p>
+
         <p className={styles.intro}>
-          Moja strona internetowa została zaprojektowana z myślą o Twojej prywatności. Poniżej znajdziesz informacje o tym, jakie dane są przetwarzane podczas przeglądania mojej witryny.
+          This website is designed with your privacy in mind. Below you can find information about what data is processed when browsing this site.
         </p>
 
-        <h2 className={styles.sectionTitle}>1. Administrator Danych</h2>
+        <h2 className={styles.sectionTitle}>1. Data Controller</h2>
         <p>
-          Właścicielem strony oraz administratorem danych jest Artur Charyło.
+          The owner of this website and the data controller is Artur Charyło.
         </p>
 
-        <h2 className={styles.sectionTitle}>2. Jakie dane są zbierane?</h2>
+        <h2 className={styles.sectionTitle}>2. What Data Is Collected?</h2>
         <p>
-          Strona ma charakter informacyjny. Nie posiadam formularzy kontaktowych ani systemów rejestracji użytkowników. Podczas wizyty zbierane są jedynie standardowe dane techniczne przesyłane przez Twoją przeglądarkę do serwera (tzw. logi serwera), takie jak:
+          This website is strictly informational. It does not include contact forms or user registration systems. During a visit, only standard technical data sent by your browser to the server (server logs) is recorded, such as:
         </p>
         <ul className={styles.list}>
-          <li>Adres IP urządzenia.</li>
-          <li>Typ i wersja przeglądarki.</li>
-          <li>Data i godzina wejścia na stronę.</li>
+          <li>Device IP address.</li>
+          <li>Browser type and version.</li>
+          <li>Date and time of the visit.</li>
         </ul>
 
-        <h2 className={styles.sectionTitle}>3. Pliki Cookies</h2>
+        <h2 className={styles.sectionTitle}>3. Cookies</h2>
         <p>
-          Strona nie wykorzystuje własnych plików cookies do śledzenia użytkowników ani do celów marketingowych. Nie korzystam z zewnętrznych narzędzi analitycznych, które wymagałyby Twojej zgody na cookies.
+          This website does not use first-party cookies for user tracking or marketing purposes, nor does it use third-party analytics tools requiring cookie consent.
         </p>
 
-        <h2 className={styles.sectionTitle}>4. Cel przetwarzania</h2>
+        <h2 className={styles.sectionTitle}>4. Purpose of Processing</h2>
         <p>
-          Dane techniczne (logi) są przetwarzane wyłącznie w celach statystycznych oraz w celu zapewnienia prawidłowego i bezpiecznego działania strony.
+          Technical data (server logs) is processed solely for basic operational statistics and to ensure the reliable and secure operation of the website.
         </p>
 
-        <h2 className={styles.sectionTitle}>5. Kontakt</h2>
+        <h2 className={styles.sectionTitle}>5. Contact</h2>
         <p>
-          Jeśli masz jakiekolwiek pytania dotyczące prywatności, możesz skontaktować się ze mną poprzez dane podane w sekcji „About” lub bezpośrednio na mój adres e-mail.
+          If you have any questions regarding privacy, you can reach out using the contact details in the “About” section or directly via email.
         </p>
       </section>
     </main>
