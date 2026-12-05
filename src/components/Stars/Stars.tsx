@@ -1,11 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, type CSSProperties } from "react";
 import styles from "./Stars.module.css";
 
-const starColors = ["var(--primary-rgb)", "var(--secondary-rgb)", "var(--tertiary-rgb)", "var(--color-white-rgb)"];
+const starColors = ["var(--primary-rgb)", "var(--accent-cyan-rgb)", "var(--tertiary-rgb)", "var(--color-white-rgb)"];
 
-function SingleStar({ id }: { id: number }) {
+type StarStyle = CSSProperties & {
+    "--star-top": string;
+    "--star-left": string;
+    "--star-color": string;
+    "--star-duration": string;
+    "--star-delay": string;
+};
+
+function SingleStar() {
     const [config, setConfig] = useState({
         top: '0%',
         left: '0%',
@@ -17,13 +25,15 @@ function SingleStar({ id }: { id: number }) {
     });
 
     useEffect(() => {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
         const timer = setTimeout(() => {
             setConfig({
                 top: `${Math.random() * 100}%`,
                 left: `${Math.random() * 100}%`,
                 color: starColors[Math.floor(Math.random() * starColors.length)],
                 duration: `${2 + Math.random() * 4}s`,
-                delay: `${Math.random() * 15}s`,
+                delay: `${Math.random() * 8}s`,
                 cycle: 1,
                 isReady: true
             });
@@ -45,35 +55,30 @@ function SingleStar({ id }: { id: number }) {
 
     if (!config.isReady) return null;
 
+    const starStyle: StarStyle = {
+        "--star-top": config.top,
+        "--star-left": config.left,
+        "--star-color": config.color,
+        "--star-duration": config.duration,
+        "--star-delay": config.delay,
+    };
+
     return (
-        <>
-            <style>{`
-                .star-${id} {
-                    top: ${config.top};
-                    left: ${config.left};
-                    background-color: rgb(${config.color});
-                    box-shadow: 0 0 8px 3px rgba(${config.color}, 1);
-                    animation-duration: ${config.duration};
-                    animation-delay: ${config.delay};
-                    animation-iteration-count: 1; /* Ensure animation runs exactly once per mount */
-                }
-            `}</style>
-            <div
-                key={`${id}-${config.cycle}`}
-                className={`${styles.star} star-${id}`}
-                onAnimationEnd={handleAnimationEnd}
-            />
-        </>
+        <div
+            className={`${styles.star} ${config.cycle % 2 === 0 ? styles.twinkleA : styles.twinkleB}`}
+            style={starStyle}
+            onAnimationEnd={handleAnimationEnd}
+        />
     );
 }
 
 export function GenerateStars() {
-    const stars = Array.from({ length: 9 }).map((_, i) => i);
+    const stars = Array.from({ length: 16 }).map((_, i) => i);
 
     return (
         <div className={styles.starsContainer}>
             {stars.map((id) => (
-                <SingleStar key={id} id={id} />
+                <SingleStar key={id} />
             ))}
         </div>
     );

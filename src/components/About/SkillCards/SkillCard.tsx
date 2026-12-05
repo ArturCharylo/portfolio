@@ -69,7 +69,7 @@ export function SkillCard() {
       <div className={styles.inner}>
         {/* Section header */}
         <div className={styles.header}>
-          <h2 className={styles.eyebrow}>Proprietary Expertise</h2>
+          <p className={styles.eyebrow}>Proprietary Expertise</p>
           <h2 className={styles.heading}>
             Modernist Architecture
           </h2>

@@ -23,7 +23,7 @@ export const ProjectTimeline = ({ projects }: ProjectTimelineProps) => {
 
     // Animate the vertical timeline line progress
     gsap.to(lineProgressRef.current, {
-      height: '100%',
+      scaleY: 1,
       ease: 'none',
       scrollTrigger: {
         trigger: containerRef.current,
@@ -57,9 +57,9 @@ export const ProjectTimeline = ({ projects }: ProjectTimelineProps) => {
       const node = item.querySelector('.js-timeline-node');
       if (node) {
         gsap.to(node, {
-          borderColor: 'var(--secondary)',
+          borderColor: 'var(--accent-purple)',
           backgroundColor: 'var(--timeline-highlight)',
-          boxShadow: '0 0 15px rgba(var(--secondary-rgb), 0.8)',
+          boxShadow: '0 0 15px rgba(var(--accent-cyan-rgb), 0.8)',
           scrollTrigger: {
             trigger: item,
             start: 'top 65%',
