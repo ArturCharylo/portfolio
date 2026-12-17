@@ -1,7 +1,7 @@
 .marqueeContainer {
   width: 100%;
   overflow: hidden;
-  padding: 3rem 0;
+  padding: clamp(3.5rem, 4.5vw, 7rem) 0;
   perspective: 1200px;
   perspective-origin: center center;
   display: flex;
@@ -11,7 +11,7 @@
 .track {
   position: relative;
   width: 100%;
-  height: 250px;
+  height: 380px;
   transform-style: preserve-3d;
 }
 
@@ -20,17 +20,22 @@
   position: absolute;
   left: 50%;
   top: 0;
-  margin-left: -200px;
+  margin-left: -240px;
   backface-visibility: hidden;
 }
 
 @media (max-width: 768px) {
   .marqueeContainer {
-    padding: 1.875rem 0;
+    padding: 2.25rem 0;
+  }
+
+  .track {
+    height: 320px;
   }
 
   .track > * {
-    width: 250px; /* Adjust card width for smaller screens */
-    margin-left: -125px;
+    width: 280px; /* Adjust card width for smaller screens */
+    height: 100%;
+    margin-left: -140px;
   }
 }
