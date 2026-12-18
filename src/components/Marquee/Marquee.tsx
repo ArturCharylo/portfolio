@@ -16,8 +16,8 @@ const PROJECTS = [
 ];
 
 const CARD_GAP = 1;
-const DESKTOP_CARD_WIDTH = 400;
-const MOBILE_CARD_WIDTH = 250;
+const DESKTOP_CARD_WIDTH = 560;
+const MOBILE_CARD_WIDTH = 300;
 const MOBILE_BREAKPOINT = 768;
 
 // Concave cylinder parameters matched to perspective: 1200px in Marquee.module.css

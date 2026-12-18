@@ -1,7 +1,7 @@
 .marqueeContainer {
   width: 100%;
   overflow: hidden;
-  padding: 3.5rem 0;
+  padding: 4.5rem 0;
   perspective: 1200px;
   perspective-origin: center center;
   display: flex;
@@ -20,7 +20,7 @@
   position: absolute;
   left: 50%;
   top: 0;
-  margin-left: -200px;
+  margin-left: -280px;
   backface-visibility: hidden;
 }
 
@@ -29,8 +29,13 @@
     padding: 2rem 0;
   }
 
+  .track {
+    height: 160px;
+  }
+
   .track > * {
-    width: 250px; /* Adjust card width for smaller screens */
-    margin-left: -125px;
+    width: 300px; /* Adjust card width for smaller screens */
+    height: 100%;
+    margin-left: -150px;
   }
 }
