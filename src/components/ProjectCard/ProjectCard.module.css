@@ -5,7 +5,7 @@
 }
 
 .cardContainer {
-  width: 450px;
+  width: 560px;
   height: 300px;
   position: relative;
   flex-shrink: 0;
@@ -100,7 +100,7 @@
 .videoBg {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   vertical-align: middle;
   pointer-events: none;
   opacity: 0.8;
@@ -186,6 +186,31 @@
 .cardContainer:hover .exploreBadge,
 .cardContainer:focus-within .exploreBadge {
   transform: scale(1);
+}
+
+@media (max-width: 768px) {
+  .overlay {
+    padding: 12px 14px;
+  }
+
+  .contentWrapper {
+    gap: 8px;
+  }
+
+  .title {
+    font-size: 0.95rem;
+  }
+
+  .description {
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  .exploreBadge {
+    padding: 0.4rem 0.75rem;
+    font-size: 0.65rem;
+    margin-right: 0;
+  }
 }
 
 /* Keep card details visible on touch devices without hover */
