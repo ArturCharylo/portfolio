@@ -16,15 +16,15 @@ const PROJECTS = [
 ];
 
 const CARD_GAP = 1;
-const DESKTOP_CARD_WIDTH = 480;
-const MOBILE_CARD_WIDTH = 280;
+const DESKTOP_CARD_WIDTH = 400;
+const MOBILE_CARD_WIDTH = 250;
 const MOBILE_BREAKPOINT = 768;
 
 // Concave cylinder parameters matched to perspective: 1200px in Marquee.module.css
 const CYLINDER_RADIUS = 1200;
 // Cap arc distance so |rotationY| stays <= ~62deg and targetZ stays < 640px (well below 1200px camera plane)
 const MAX_ARC_DISTANCE = 1300;
-const BASE_SPEED_PX_PER_SEC = 22;
+const BASE_SPEED_PX_PER_SEC = 25;
 const HOVER_DAMPING = 7;
 const VELOCITY_EPSILON = 0.002;
 const RAD_TO_DEG = 180 / Math.PI;
